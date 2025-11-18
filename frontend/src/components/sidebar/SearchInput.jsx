@@ -36,23 +36,18 @@ const SearchInput = () => {
 
 				// Check fullName matches
 				if (fullName === searchTerm) {
-					// Exact match - highest priority
 					score = 1000;
 					matched = true;
 				} else if (fullName.startsWith(searchTerm)) {
-					// Starts with search term - high priority
 					score = 500;
 					matched = true;
 				} else {
-					// Check if any word in the name starts with search term
 					const words = fullName.split(/\s+/);
 					const wordMatch = words.find((word) => word.startsWith(searchTerm));
 					if (wordMatch) {
-						// Word starts with search term - medium-high priority
 						score = 300;
 						matched = true;
 					} else if (fullName.includes(searchTerm)) {
-						// Contains search term anywhere - lower priority
 						score = 100;
 						matched = true;
 					}
@@ -75,11 +70,6 @@ const SearchInput = () => {
 					if (email.includes(searchTerm)) {
 						score += 10;
 					}
-				}
-
-				// Bonus: shorter names get slight boost for very short searches
-				if (matched && searchTerm.length <= 2) {
-					score += Math.max(0, 20 - fullName.length);
 				}
 
 				return { conversation: c, score, matched };
